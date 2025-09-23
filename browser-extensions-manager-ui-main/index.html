@@ -21,15 +21,15 @@
       <img src="./assets/images/logo.svg" alt="Browser Extensions Manager Logo">
       </div>
     <div>
-      <img src="./assets/images/icon-sun.svg" id="mode" alt="Dark Mode Toggle Icon">
+      <img src="./assets/images/icon-sun.svg" id="mode" alt="Dark Mode Toggle Icon" tabindex="0">
     </div>
   </div>
   <nav>
     <h2>Extensions List</h2>
     <ul>
-      <li>All</li>
-      <li>Active</li>
-      <li>Inactive</li>
+      <li tabindex="0">All</li>
+      <li tabindex="0">Active</li>
+      <li tabindex="0">Inactive</li>
     </ul>
   </nav>
   <main class="ExtensionsList">
@@ -41,7 +41,13 @@
       <p>Quickly inspect page layouts and visualize element boundaries.</p>
       </div>
       </div>
-      <button>Remove</button>
+      <div class="ExtensionActions">
+        <button>Remove</button>        
+        <label class="switch" tabindex="0">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
     </div>
     <div class="Extension">
       <div class="ExtensionInfo">
@@ -49,7 +55,13 @@
       <div><h3>StyleSpy</h3>
       <p>Instantly analyze and copy CSS from any webpage element.</p></div>
       </div>
-      <button>Remove</button>
+      <div class="ExtensionActions">
+        <button>Remove</button>        
+        <label class="switch" tabindex="0">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
     </div>
     <div class="Extension">
       <div class="ExtensionInfo">
@@ -57,7 +69,13 @@
       <div><h3>SpeedBoost</h3>
       <p>Optimizes browser resource usage to accelerate page loading.</p></div>
       </div>
-      <button>Remove</button>
+      <div class="ExtensionActions">
+        <button>Remove</button>        
+        <label class="switch" tabindex="0">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
     </div>
     <div class="Extension">
       <div class="ExtensionInfo">
@@ -65,7 +83,13 @@
       <div><h3>JSONWizard</h3>
       <p>Formats, validates, and prettifies JSON responses in-browser.</p></div>
       </div>
-      <button>Remove</button>
+      <div class="ExtensionActions">
+        <button>Remove</button>        
+        <label class="switch" tabindex="0">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
     </div>
     <div class="Extension">
       <div class="ExtensionInfo">
@@ -73,7 +97,13 @@
       <div><h3>TabMaster Pro</h3>
       <p>Organizes browser tabs into groups and sessions.</p></div>
       </div>
-      <button>Remove</button>
+      <div class="ExtensionActions">
+        <button>Remove</button>        
+        <label class="switch" tabindex="0">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
     </div>
     <div class="Extension">
       <div class="ExtensionInfo">
@@ -81,7 +111,13 @@
       <div><h3>ViewportBuddy</h3>
       <p>Simulates various screen resolutions directly within the browser.</p></div>
       </div>
-      <button>Remove</button>
+      <div class="ExtensionActions">
+        <button>Remove</button>        
+        <label class="switch" tabindex="0">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
     </div>
     <div class="Extension">
       <div class="ExtensionInfo">
@@ -89,7 +125,13 @@
         <div><h3>Markup Notes</h3>
       <p>Enables annotation and notes directly onto webpages for collaborative debugging.</p></div>
       </div>
-      <button>Remove</button>
+      <div class="ExtensionActions">
+        <button>Remove</button>        
+        <label class="switch" tabindex="0">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
     </div>
     <div class="Extension">
       <div class="ExtensionInfo">
@@ -97,7 +139,13 @@
       <div><h3>GridGuides</h3>
       <p>Overlay customizable grids and alignment guides on any webpage.</p></div>
       </div>
-      <button>Remove</button>
+      <div class="ExtensionActions">
+        <button>Remove</button>        
+        <label class="switch" tabindex="0">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
     </div>
     <div class="Extension">
       <div class="ExtensionInfo">
@@ -105,7 +153,13 @@
       <div><h3>Palette Picker</h3>
       <p>Instantly extracts color palettes from any webpage.</p></div>
       </div>
-      <button>Remove</button>
+      <div class="ExtensionActions">
+        <button>Remove</button>        
+        <label class="switch" tabindex="0">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
     </div>
     <div  class="Extension">
       <div class="ExtensionInfo">
@@ -113,7 +167,13 @@
       <div><h3>LinkChecker</h3>
       <p>Scans and highlights broken links on any page.</p></div>
       </div>
-      <button>Remove</button>
+      <div class="ExtensionActions">
+        <button>Remove</button>        
+        <label class="switch" tabindex="0">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
     </div>
     <div class="Extension">
       <div class="ExtensionInfo">
@@ -121,7 +181,13 @@
       <div><h3>DOM Snapshot</h3>
       <p>Capture and export DOM structures quickly.</p></div>
       </div>
-      <button>Remove</button>
+      <div class="ExtensionActions">
+        <button>Remove</button>        
+        <label class="switch" tabindex="0">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
     </div>
     <div class="Extension">
       <div class="ExtensionInfo">
@@ -129,7 +195,13 @@
       <div><h3>ConsolePlus</h3>
       <p>Enhanced developer console with advanced filtering and logging.</p></div>
       </div>
-      <button>Remove</button>
+      <div class="ExtensionActions">
+        <button>Remove</button>        
+        <label class="switch" tabindex="0">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
     </div>
   </main>
   <div class="attribution">

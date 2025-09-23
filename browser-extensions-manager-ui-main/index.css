@@ -24,7 +24,8 @@ body{
     background: rgba(255, 255, 255, 0.1);
 }
 #mode:focus{
-    border: rgb(255, 78, 78);
+    outline: none;
+    border: 1px solid rgb(255, 78, 78);
 }
 
 nav{
@@ -47,13 +48,16 @@ nav ul li{
     border-radius: 30px;
     padding: 10px 20px;
     border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: background 0.8s, border 0.8s;
 }
 nav ul li:hover{
     background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgb(255, 78, 78) !important;
 }
 nav ul li:focus{
+    outline: none;
     background: rgba(255, 255, 255, 0.3);
-    border: rgb(255, 78, 78);
+    border: 1px solid rgb(255, 78, 78) !important;
 }
 
 .ExtensionsList{
@@ -89,8 +93,9 @@ nav ul li:focus{
     color: #1f275c;
 }
 .Extension button:focus{
+    outline: none;
     background: rgba(255, 255, 255, 0.3);
-    border: rgb(255, 78, 78);
+    border: 1px solid rgb(255, 78, 78);
 }
 .ExtensionInfo{
     display: flex;
@@ -112,3 +117,58 @@ nav ul li:focus{
     height: 60px;
     margin-right: 15px;
 }
+.ExtensionActions{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: auto;
+}
+.switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 34px;
+    }
+.switch:focus{
+    outline: 2px solid rgb(255, 78, 78);
+    border-radius: 34px;
+
+}
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(255, 255, 255, 0.3);
+      transition: 0.4s;
+      border-radius: 34px;
+    }
+
+    .slider::before {
+      position: absolute;
+      content: "";
+      height: 26px;
+      width: 26px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: 0.4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: rgb(255, 78, 78);
+    }
+
+    input:checked + .slider::before {
+      transform: translateX(26px);
+    }
