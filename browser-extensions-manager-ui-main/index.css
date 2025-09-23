@@ -38,7 +38,13 @@ nav ul li{
     border-radius: 30px;
     padding: 10px 20px;
     border: 1px solid rgba(255, 255, 255, 0.3);
-
+}
+nav ul li:hover{
+    background: rgba(255, 255, 255, 0.1);
+}
+nav ul li:focus{
+    background: rgba(255, 255, 255, 0.3);
+    border: red;
 }
 #mode{
     cursor: pointer;
@@ -73,6 +79,13 @@ nav ul li{
     border-radius: 30px;
     cursor: pointer;
     margin-top: auto;
+}
+.Extension button:hover{
+    background: rgba(255, 255, 255, 0.1);
+}
+.Extension button:focus{
+    background: rgba(255, 255, 255, 0.3);
+    border: red;
 }
 .ExtensionInfo{
     display: flex;
