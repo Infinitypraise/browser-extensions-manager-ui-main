@@ -7,6 +7,12 @@ body {
   background: linear-gradient(180deg, #000624 20%, #1f275c) fixed;
   color: white;
 }
+body.light-mode {
+  background: linear-gradient(180deg, #d3d3d3 20%, #f9f0f0) fixed;
+  color: #1f275c;
+}
+
+
 
 .header {
   display: flex;
@@ -16,6 +22,9 @@ body {
   background: rgba(255, 255, 255, 0.1);
   padding: 10px;
   border-radius: 20px;
+}
+.light-mode .header {
+  background: white;
 }
 #mode {
   cursor: pointer;
@@ -27,12 +36,32 @@ body {
   outline: none;
   border: 1px solid rgb(255, 78, 78);
 }
+.light-mode #mode:focus {
+  background: rgba(0, 0, 0, 0.1);
+}
+
 
 nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin: 20px 0;
+}
+@media screen and (max-width: 750px) {
+  nav {
+    flex-direction: column;
+    gap: 10px;
+    margin: 0 7% 10px;
+    text-wrap: nowrap;
+  }
+  nav h2{
+    font-size: 2.1rem;
+    text-align: center;
+
+  }  
+  nav ul {
+    gap: 10px;
+  }
 }
 nav h2 {
   margin-left: 7%;
@@ -50,20 +79,31 @@ nav ul li {
   border: 1px solid rgba(255, 255, 255, 0.3);
   transition: background 0.8s, border 0.8s;
 }
+.light-mode nav ul li {
+  background-color: white;
+}
 nav ul li:hover {
   background: rgba(255, 255, 255, 0.3);
   border: 1px solid rgb(255, 78, 78) !important;
+}
+.light-mode nav ul li:hover {
+  background: rgba(0, 0, 0, 0.1);
+  border: 1px solid rgb(255, 38, 38) !important;
 }
 nav ul li:focus {
   outline: none;
   background: rgba(255, 255, 255, 0.3);
   border: 1px solid rgb(255, 78, 78) !important;
 }
+.light-mode nav ul li:focus {
+  background: rgba(0, 0, 0, 0.1);
+  border: 1px solid rgb(255, 38, 38) !important;
+}
 
 .ExtensionsList {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  margin: 0 7%;
+  margin: 0 8%;
   gap: 10px;
 }
 .Extension {
@@ -78,6 +118,10 @@ nav ul li:focus {
   justify-content: space-between;
   align-items: flex-start;
 }
+.light-mode .Extension {
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
 .Extension button {
   background: none;
   border: 1px solid rgba(255, 255, 255, 0.3);
@@ -87,15 +131,28 @@ nav ul li:focus {
   cursor: pointer;
   margin-top: auto;
 }
+.light-mode .Extension button {
+  background: none;
+  border: 1px solid #1f275c;
+  color: #1f275c;
+}
 .Extension button:hover {
   background: rgb(255, 78, 78);
   border: 1px solid rgba(0, 0, 0, 0.8);
   color: #1f275c;
 }
+.light-mode .Extension button:hover {
+  background: rgb(255, 38, 38);
+  border: 1px solid rgba(0, 0, 0, 0.8);
+}
 .Extension button:focus {
   outline: none;
   background: rgba(255, 255, 255, 0.3);
   border: 1px solid rgb(255, 78, 78);
+}
+.light-mode .Extension button:focus {
+  background: rgba(0, 0, 0, 0.1);
+  border: 1px solid rgb(255, 38, 38);
 }
 .ExtensionInfo {
   display: flex;
@@ -127,12 +184,15 @@ nav ul li:focus {
 .switch {
   position: relative;
   display: inline-block;
-  width: 60px;
-  height: 34px;
+  width: 58px;
+  height: 32px;
 }
 .switch:focus {
   outline: 2px solid rgb(255, 78, 78);
-  border-radius: 34px;
+  border-radius: 32px;
+}
+.light-mode .switch:focus {
+  outline: 2px solid rgb(255, 38, 38);
 }
 .switch input {
   opacity: 0;
@@ -149,26 +209,30 @@ nav ul li:focus {
   bottom: 0;
   background-color: rgba(255, 255, 255, 0.3);
   transition: 0.4s;
-  border-radius: 34px;
+  border-radius: 32px;
 }
 
 .slider::before {
   position: absolute;
   content: "";
-  height: 26px;
-  width: 26px;
-  left: 4px;
-  bottom: 4px;
+  height: 24px;
+  width: 24px;
+  left: 3px;
+  bottom: 3px;
   background-color: white;
   transition: 0.4s;
   border-radius: 50%;
 }
-
+.light-mode .slider {
+  background-color: rgba(0, 0, 0, 0.3);
+}
 input:checked + .slider {
   background-color: rgb(255, 78, 78);
+}
+.light-mode input:checked + .slider {
+  background-color: rgb(255, 38, 38);
 }
 
 input:checked + .slider::before {
   transform: translateX(26px);
 }
-
