@@ -14,9 +14,16 @@ function toggleMode() {
     icon.src = isLightMode ? './assets/images/icon-moon.svg' : './assets/images/icon-sun.svg';
     icon.alt = isLightMode ? 'Dark Mode Toggle Icon' : 'Light Mode Toggle Icon';
     document.getElementById('logo').src = isLightMode ? './assets/images/logoLight.svg' : './assets/images/logo.svg';
-}
+    const selectedFilter = ['all', 'active', 'inactive'].find(id => {
+        return document.getElementById(id).style.backgroundColor !== '';
+    });
+    if (selectedFilter) {
+        updateFilterHighlight(selectedFilter);
+    }
 
-// Remove an extension card when called (pass the element to remove)
+
+
+}
 function remove(el) {
     if (confirm("Are you sure you want to remove this extension?")) {
         el.classList.add("removed");
@@ -26,45 +33,53 @@ function remove(el) {
 
 function toggleActive(inputEl) {
     const extensionCard = inputEl.closest('.Extension');
+    const isActive = inputEl.checked;
     extensionCard.setAttribute('data-active', inputEl.checked ? 'true' : 'false');
+    
+    const currentFilter = ['all', 'active', 'inactive'].find(id => {
+        return document.getElementById(id).style.backgroundColor !== '';
+    });
+
+    if (currentFilter === 'active' && !isActive) {
+        extensionCard.style.display = "none";
+    } else if (currentFilter === 'inactive' && isActive) {
+        extensionCard.style.display = "none";
+    } else if (currentFilter !== 'all') {
+        extensionCard.style.display = "flex";
+    }
+    updateFilterHighlight(currentFilter);
+
+
+
+}
+
+function updateFilterHighlight(selectedId) {
+    const isLightMode = document.body.classList.contains('light-mode');
+    const highlightColor = isLightMode ? 'rgb(255, 38, 38)' : 'rgb(255, 78, 78)';
+    ['all', 'active', 'inactive'].forEach(id => {
+        document.getElementById(id).style.backgroundColor = id === selectedId ? highlightColor : '';
+    });
 }
 
 function showAll() {
-    const extensions = document.getElementsByClassName("Extension");
-    document.getElementById("all").style.backgroundColor = "rgb(255, 78, 78)";
-    document.getElementById("active").style.backgroundColor = "";
-    document.getElementById("inactive").style.backgroundColor = "";
-    for (let ext of extensions) {
+    updateFilterHighlight('all');
+    [...document.getElementsByClassName("Extension")].forEach(ext => {
         ext.style.display = ext.classList.contains("removed") ? "none" : "flex";
-    }
+    });
 }
 
 function showActive() {
-    const extensions = document.getElementsByClassName("Extension");
-    document.getElementById("active").style.backgroundColor = "rgb(255, 78, 78)";
-    document.getElementById("all").style.backgroundColor = "";
-    document.getElementById("inactive").style.backgroundColor = "";
-    for (let ext of extensions) {
-        if (ext.classList.contains("removed") || ext.getAttribute('data-active') !== 'true') {
-            ext.style.display = "none";
-        } else {
-            ext.style.display = "flex";
-        }
-    }
+    updateFilterHighlight('active');
+    [...document.getElementsByClassName("Extension")].forEach(ext => {
+        ext.style.display = (ext.classList.contains("removed") || ext.getAttribute('data-active') !== 'true') ? "none" : "flex";
+    });
 }
 
 function showInactive() {
-    const extensions = document.getElementsByClassName("Extension");
-    document.getElementById("inactive").style.backgroundColor = "rgb(255, 78, 78)";
-    document.getElementById("all").style.backgroundColor = "";
-    document.getElementById("active").style.backgroundColor = "";
-    for (let ext of extensions) {
-        if (ext.classList.contains("removed") || ext.getAttribute('data-active') !== 'false') {
-            ext.style.display = "none";
-        } else {
-            ext.style.display = "flex";
-        }
-    }
+    updateFilterHighlight('inactive');
+    [...document.getElementsByClassName("Extension")].forEach(ext => {
+        ext.style.display = (ext.classList.contains("removed") || ext.getAttribute('data-active') !== 'false') ? "none" : "flex";
+    });
 }
 
 
